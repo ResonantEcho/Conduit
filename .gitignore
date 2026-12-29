@@ -1,0 +1,15 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.app/
+*.dmg
+*.zip
+*.log
+.env
+drive_c/
+*.exe
+*.dll
+*.msi
+*.reg
