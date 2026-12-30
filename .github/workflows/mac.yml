@@ -1,0 +1,17 @@
+name: macOS
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh
+      - run: ditto -c -k --keepParent .build/Conduit.app Conduit.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Conduit-macOS
+          path: Conduit.zip
+          retention-days: 7
