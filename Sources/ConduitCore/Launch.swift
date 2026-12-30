@@ -20,7 +20,10 @@ public struct Game: Decodable, Sendable {
     public let storyOnly: Bool
 
     public static func legacy() throws -> Game {
-        guard let url = Bundle.module.url(forResource: "gta-v-legacy", withExtension: "json", subdirectory: "Profiles"),
+        // SwiftPM uses a separate bundle in tests and when running from source.
+        // Packaged apps must resolve their own sealed resources, even on a build machine.
+        let resources = Bundle.main.bundleURL.pathExtension == "app" ? Bundle.main : Bundle.module
+        guard let url = resources.url(forResource: "gta-v-legacy", withExtension: "json", subdirectory: "Profiles"),
               let game = try? JSONDecoder().decode(Game.self, from: Data(contentsOf: url)),
               game.steamID == 271590, game.storyOnly else { throw SetupError.profile }
         return game

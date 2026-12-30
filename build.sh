@@ -5,9 +5,11 @@ swift test
 swift build -c release
 bin="$(swift build -c release --show-bin-path)"
 app="$PWD/.build/Conduit.app"
-mkdir -p "$app/Contents/MacOS"
+# Rebuild only the generated app, including any stale root-level resources.
+rm -rf "$app"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$bin/Conduit" "$app/Contents/MacOS/"
-ditto "$bin/Conduit_ConduitCore.bundle" "$app/Conduit_ConduitCore.bundle"
+ditto Sources/ConduitCore/Profiles "$app/Contents/Resources/Profiles"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
@@ -23,4 +25,5 @@ PLIST
 plutil -lint "$app/Contents/Info.plist"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
+"$app/Contents/MacOS/Conduit" --check-profile
 echo "$app"

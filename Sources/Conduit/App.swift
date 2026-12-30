@@ -4,6 +4,19 @@ import ConduitCore
 
 @main
 struct ConduitApp: App {
+    init() {
+        if CommandLine.arguments.contains("--check-profile") {
+            do {
+                let game = try Game.legacy()
+                print("Loaded packaged profile: \(game.title) (\(game.steamID))")
+                exit(0)
+            } catch {
+                print(error.localizedDescription)
+                exit(1)
+            }
+        }
+    }
+
     var body: some Scene {
         Window("Conduit", id: "main") {
             Launcher()
