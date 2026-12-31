@@ -145,19 +145,19 @@ struct EpicView: View {
                 Spacer()
                 Button(session.connected ? "Sign out" : "Sign in") {
                     session.perform(session.connected ? .logout : .login, tool: tool)
-                }.buttonStyle(.borderedProminent).disabled(session.busy || tool.isEmpty)
+                }.buttonStyle(.borderedProminent).disabled(session.busy || !Epic.executable(tool))
                 Button("Refresh") { session.perform(.owned, tool: tool) }
-                    .disabled(session.busy || tool.isEmpty)
+                    .disabled(session.busy || !Epic.executable(tool))
             }
             HStack {
-                Button(tool.isEmpty ? "Choose Legendary…" : "Legendary: \(URL(fileURLWithPath: tool).lastPathComponent)") {
+                Button(!Epic.executable(tool) ? "Choose Legendary…" : "Legendary: \(URL(fileURLWithPath: tool).lastPathComponent)") {
                     if let path = choose("Select the trusted Legendary CLI executable") {
                         session.reset()
                         tool = path
                     }
                 }.help(tool)
                 Spacer()
-                Button(wine.isEmpty ? "Choose Wine…" : "Wine: \(URL(fileURLWithPath: wine).lastPathComponent)") {
+                Button(!Epic.executable(wine) ? "Choose Wine…" : "Wine: \(URL(fileURLWithPath: wine).lastPathComponent)") {
                     if let path = choose("Select Wine for Windows games") { wine = path }
                 }.help(wine)
             }.disabled(session.busy)
@@ -196,7 +196,7 @@ struct EpicView: View {
                             Button("Install") { pending = game }
                         }
                     }.padding(.vertical, 5).buttonStyle(.borderless)
-                }.disabled(session.busy).listStyle(.inset)
+                }.disabled(session.busy || !Epic.executable(tool)).listStyle(.inset)
             }
             HStack {
                 Text("Windows games • Compatibility varies by title")

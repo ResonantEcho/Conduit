@@ -36,7 +36,7 @@ The CLI integration follows [Legendary at 170964e](https://github.com/legendary-
 
 ## Engineering handoff
 
-The app detects the default Windows Steam executable only. It does not check game installation, apply graphics settings, install dependencies or manage running sessions. Tests check command construction using temporary files and never launch Wine. No game credentials are requested by Conduit.
+The Steam tab detects the default Windows Steam executable only. It does not verify Steam game installation, apply graphics settings or manage running sessions. The live setup test runs both tools with the version flag, without installing games. No game credentials are requested by Conduit.
 
 Next, verify a repeatable Steam sign-in with a pinned runtime, add Steam library and manifest detection, then test Rockstar sign-in, frame presentation and save reload on hardware. Record exact versions and failures without credentials or account identifiers. See [Vermut source review](docs/UPSTREAM.md) for integration options and licensing notes.
 

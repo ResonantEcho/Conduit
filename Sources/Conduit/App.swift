@@ -50,18 +50,18 @@ struct Launcher: View {
                     if let game { start(.play(game)) }
                 }
                 .buttonStyle(.borderedProminent).tint(.mint).foregroundStyle(.black)
-                .disabled(!installed || winePath.isEmpty || game == nil)
+                .disabled(!installed || !Epic.executable(winePath) || game == nil)
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(20)
             .background(LinearGradient(colors: [.indigo.opacity(0.42), .teal.opacity(0.18)],
                                        startPoint: .topLeading, endPoint: .bottomTrailing),
                         in: RoundedRectangle(cornerRadius: 16))
             HStack {
-                Text(winePath.isEmpty ? "Wine not selected" : winePath)
+                Text(!Epic.executable(winePath) ? "Wine not selected" : winePath)
                     .lineLimit(1).truncationMode(.middle).help(winePath)
                 Spacer()
                 Button("Select Wine…") {
-                    if let file = choose("Select a trusted Wine executable") {
+                    if let file = choose("Select a trusted Wine executable"), Epic.executable(file.path) {
                         winePath = file.path
                         status = "Wine selected. Open Steam or install it using the default location."
                     }
@@ -75,7 +75,7 @@ struct Launcher: View {
                 Button(installed ? "Open Steam" : "Install Steam…") {
                     if installed { start(.steam) }
                     else if let file = choose("Run official SteamSetup.exe with Wine") { start(.install(file)) }
-                }.disabled(winePath.isEmpty)
+                }.disabled(!Epic.executable(winePath))
                 Button("Refresh") { installed = bottle.installed }
             }
             Text(status).font(.callout).foregroundStyle(.secondary)
@@ -84,7 +84,7 @@ struct Launcher: View {
         .padding(26).frame(width: 610).preferredColorScheme(.dark)
         .onAppear {
             installed = bottle.installed
-            if !winePath.isEmpty { status = "Using saved Wine path. Install Legacy in Windows Steam before launching." }
+            if Epic.executable(winePath) { status = "Using saved Wine path. Install Legacy in Windows Steam before launching." }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             installed = bottle.installed
