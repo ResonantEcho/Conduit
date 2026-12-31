@@ -5,7 +5,7 @@ bash build.sh
 app="$PWD/.build/Conduit.app"
 version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")
 image="$PWD/.build/Conduit-$version-arm64.dmg"
-lipo -verify_arch arm64 "$app/Contents/MacOS/Conduit"
+lipo "$app/Contents/MacOS/Conduit" -verify_arch arm64
 work=$(mktemp -d)
 stage="$work/stage"
 mount="$work/mount"
