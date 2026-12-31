@@ -5,7 +5,7 @@ import ConduitCore
 @MainActor
 final class EpicSession: ObservableObject {
     @Published var games: [EpicGame] = []
-    @Published var message = "Select Legendary, then sign in or refresh an existing session."
+    @Published var message = "Sign in to Epic or refresh an existing session."
     @Published var busy = false
     @Published var awaitingCode = false
     @Published var code = ""
@@ -156,7 +156,6 @@ struct EpicView: View {
                         tool = path
                     }
                 }.help(tool)
-                Link("Get Legendary", destination: URL(string: "https://github.com/legendary-gl/legendary/releases/latest")!)
                 Spacer()
                 Button(wine.isEmpty ? "Choose Wine…" : "Wine: \(URL(fileURLWithPath: wine).lastPathComponent)") {
                     if let path = choose("Select Wine for Windows games") { wine = path }
@@ -181,7 +180,7 @@ struct EpicView: View {
                 ContentUnavailableView(session.connected ? "No matching games" : "Connect your Epic library",
                     systemImage: "gamecontroller", description: Text(session.connected ?
                         "Try a different search or refresh the library." :
-                        "Select Legendary to access your Windows games. Wine is only required for play."))
+                        "Sign in to access your Windows games. Wine is only required for play."))
             } else {
                 List(filtered) { game in
                     HStack {
@@ -202,7 +201,7 @@ struct EpicView: View {
             HStack {
                 Text("Windows games • Compatibility varies by title")
                 Spacer()
-                Text("Conduit 0.2.0  •  Build 2")
+                Text("Conduit 0.3.0  •  Build 3")
             }.font(.caption).foregroundStyle(.secondary)
         }
         .padding(22)
@@ -211,13 +210,6 @@ struct EpicView: View {
                   message: Text("Legendary will download the Windows files to Conduit’s Epic Games folder. Large games may require over 100 GB. Optional DLC is excluded."),
                   primaryButton: .default(Text("Continue")) { session.perform(.install(game.id), tool: tool) },
                   secondaryButton: .cancel())
-        }
-        .onAppear {
-            if tool.isEmpty {
-                let home = FileManager.default.homeDirectoryForCurrentUser.path
-                tool = ["/opt/homebrew/bin/legendary", "/usr/local/bin/legendary", home + "/.local/bin/legendary"]
-                    .first(where: Epic.executable) ?? ""
-            }
         }
     }
 

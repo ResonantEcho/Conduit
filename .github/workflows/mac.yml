@@ -9,6 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: bash package-dmg.sh
+        env:
+          CONDUIT_VERIFY_RUNTIME: "1"
       - uses: actions/upload-artifact@v6
         with:
           name: Conduit-macOS-DMG
