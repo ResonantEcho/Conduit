@@ -19,7 +19,7 @@ struct ConduitApp: App {
 
     var body: some Scene {
         Window("Conduit", id: "main") {
-            Launcher()
+            TabView {\n                EpicView().tabItem { Label("Epic Games", systemImage: "square.grid.2x2") }\n                Launcher().tabItem { Label("Steam", systemImage: "gamecontroller") }\n            }.frame(width: 720, height: 590).preferredColorScheme(.dark)
         }
         .windowResizability(.contentSize)
     }
@@ -38,7 +38,7 @@ struct Launcher: View {
             HStack {
                 Label("Conduit", systemImage: "gamecontroller.fill").font(.title.bold())
                 Spacer()
-                Text("0.1.0  •  Development").foregroundStyle(.secondary)
+                Text("0.2.0  •  Development").foregroundStyle(.secondary)
             }
             VStack(alignment: .leading, spacing: 9) {
                 Text("STEAM   /   UNVERIFIED").font(.caption.bold()).foregroundStyle(.mint)
