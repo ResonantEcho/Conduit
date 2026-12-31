@@ -19,7 +19,10 @@ struct ConduitApp: App {
 
     var body: some Scene {
         Window("Conduit", id: "main") {
-            TabView {\n                EpicView().tabItem { Label("Epic Games", systemImage: "square.grid.2x2") }\n                Launcher().tabItem { Label("Steam", systemImage: "gamecontroller") }\n            }.frame(width: 720, height: 590).preferredColorScheme(.dark)
+            TabView {
+                EpicView().tabItem { Label("Epic Games", systemImage: "square.grid.2x2") }
+                Launcher().tabItem { Label("Steam", systemImage: "gamecontroller") }
+            }.frame(width: 720, height: 590).preferredColorScheme(.dark)
         }
         .windowResizability(.contentSize)
     }
