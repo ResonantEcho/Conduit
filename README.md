@@ -11,11 +11,11 @@ Use Apple Silicon, macOS 14 or newer and a Swift 6 toolchain with the macOS SDK.
 ```sh
 git clone https://github.com/ResonantEcho/Conduit.git
 cd Conduit
-bash build.sh
-open .build/Conduit.app
+bash package-dmg.sh
+open .build/Conduit-0.1.0-arm64.dmg
 ```
 
-The script runs unit tests and packages an ad hoc signed local app. It is neither notarized nor a production installer. The [macOS workflow](https://github.com/ResonantEcho/Conduit/actions/workflows/mac.yml) also packages the app on successful runs.
+The script runs unit tests, creates a disk image and checks the ad hoc signed app on the mounted image. Drag Conduit to Applications. It is neither notarized nor a production installer. The [macOS workflow](https://github.com/ResonantEcho/Conduit/actions/workflows/mac.yml) also packages the app on successful runs.
 
 ## First experiment
 
